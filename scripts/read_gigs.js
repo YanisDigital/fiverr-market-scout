@@ -58,7 +58,9 @@
       }
       paths = rows.sort((a, b) => a.p - b.p).map(g => g.path);
     }
-    paths = paths.map(p => String(p).replace(/^https?:\/\/[^/]+/, '').replace(/^\//, '').split('?')[0]).filter(Boolean);
+    paths = paths.map(p => String(p).replace(/^https?:\/\/[^/]+/, '').replace(/^\/+/, '').split(/[?#]/)[0])
+      // only "seller/gig-slug" on fiverr.com itself: no other hosts, no "..", no extra path parts
+      .filter(p => /^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.%-]+$/.test(p) && !p.includes('..'));
     if (C.skipAlreadyRead) paths = paths.filter(p => !details[p]);
     paths = paths.slice(0, P.limit);
     if (!paths.length) return 'nothing to read (all already read, or check pick filters / run collect_search.js first)';
