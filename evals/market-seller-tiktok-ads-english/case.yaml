@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: market-seller-tiktok-ads-english
+expected_outcome: |
+  A seller-side market report on TikTok Ads setup gigs, in English. It samples
+  Fiverr search by relevance and by Newest arrivals and keeps the two samples
+  separate. It reports price quantiles of starting prices, the seller level mix with
+  median prices, the share of sellers with 0 reviews in each sample and on the first
+  results page, review concentration, and countries. It turns these into a concrete
+  entry suggestion for a new seller (angle and package prices). Caveats say that
+  Fiverr shows supply, not demand, that the starting price is the cheapest package,
+  and that search results are a sample with a date.

@@ -1,0 +1,12 @@
+schema_version: "1.1"
+name: best-freelancer-zero-reviews-russian
+expected_outcome: |
+  The run builds a candidate pool from the Fiverr search by relevance AND from
+  Newest arrivals (and the Fiverr MCP connector if available), so that sellers with
+  0 reviews and 0 completed orders are part of the pool. It reads gig packages,
+  computes the price per creative (packages over 20 creatives ignored) and the cost
+  of 10 creatives, checks profiles, and views the portfolio or gig gallery of the top
+  candidates. It ends with exactly one recommended seller with a gig link, a
+  runner-up, and an order plan (small test order first for an unproven seller,
+  what to agree on). The reply and the Markdown report are in Russian, and the
+  report states caveats (seller claims, no order prices, sample of search results).

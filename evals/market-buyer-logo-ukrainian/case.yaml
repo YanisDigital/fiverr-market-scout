@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: market-buyer-logo-ukrainian
+expected_outcome: |
+  A buyer-side market report on logo design, answered and written in Ukrainian.
+  It shows price bands: the floor, the typical price from the relevance sample,
+  and what Level Two or Top Rated sellers charge. It lists value options with links.
+  It has a separate table of newcomers (0 reviews or 0 orders) with a portfolio
+  verdict for the ones it recommends. It notes that starting prices are the
+  cheapest package and that portfolios and unit counts are unverified.
