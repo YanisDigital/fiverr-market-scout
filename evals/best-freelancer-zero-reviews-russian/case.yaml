@@ -8,5 +8,5 @@ expected_outcome: |
   of 10 creatives, checks profiles, and views the portfolio or gig gallery of the top
   candidates. It ends with exactly one recommended seller with a gig link, a
   runner-up, and an order plan (small test order first for an unproven seller,
-  what to agree on). The reply and the Markdown report are in Russian, and the
-  report states caveats (seller claims, no order prices, sample of search results).
+  what to agree on). The reply (and the Markdown report, if saved) is in Russian, and the
+  answer states caveats (seller claims, no order prices, sample of search results).

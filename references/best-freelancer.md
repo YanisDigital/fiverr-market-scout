@@ -79,7 +79,7 @@ Pick **one**. Give the runner-up and say when the user should choose the runner-
 
 ## 9. Output
 
-Write the report with the "Best freelancer" template in `report-templates.md`, in the user's language, to `fiverr_best_<task>_<YYYY-MM-DD>.md`. In chat, give:
+Use the "Best freelancer" template in `report-templates.md`, in the user's language; save it to `fiverr_best_<task>_<YYYY-MM-DD>.md` when the user asks or agrees (chat-first rule in SKILL.md). In chat, give:
 - the pick with link and why;
 - the cost of the user's quantity;
 - the runner-up;

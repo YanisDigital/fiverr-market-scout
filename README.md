@@ -1,13 +1,14 @@
 # fiverr-market-scout
 
-A Claude skill for researching Fiverr. It covers two jobs:
+A Claude skill for researching Fiverr. It covers three jobs:
 
 1. **Market analysis**: what a service costs on Fiverr and how crowded it is, from the buyer's side or the seller's side. It reports price ladders by seller level and review count, price per unit (per creative, post, campaign…), countries, delivery times, review concentration, and how visible new sellers are.
-2. **Best freelancer for a task**: a shortlist ranked by price per unit and by the cost of *your* quantity, profile checks, a visual portfolio review, then **one pick** with a runner-up and an order plan.
+2. **Demand check and niche choice**: which sub-niches past orders went to, whether the leaders still get orders (dated reviews, with checks for renamed gigs and one-client review counts), how visible a new gig is for each query, and which niche gives the best chance of a first order.
+3. **Best freelancer for a task**: a shortlist ranked by price per unit and by the cost of *your* quantity, profile checks, a visual portfolio review, then **one pick** with a runner-up and an order plan.
 
-What makes it different: **it always includes sellers with 0 reviews and 0 orders.** Fiverr's default ranking and the Fiverr MCP connector almost never show them. In one test, they were 1% of relevance results but 86% of "Newest arrivals" for the same queries. New sellers are often the cheapest and most motivated; the skill finds them and judges them by their portfolio instead of their reviews.
+What makes it different: **it always includes sellers with 0 reviews and 0 orders.** Fiverr's default ranking and the Fiverr MCP connector almost never show them. In one test, they were 1% of relevance results but 86% of "Newest arrivals" for the same queries (Newest is loosely matched, so the skill filters it by title). New sellers are often the cheapest and most motivated; the skill finds them and judges them by their portfolio instead of their reviews.
 
-It is tuned for marketing and business services (Meta/TikTok/Google ads, ad creatives, social media, copywriting, SEO, branding, lead generation, business plans), but the method works for any Fiverr category.
+Ready query maps cover marketing and business services (Meta/TikTok/Google ads, ad creatives, social media, copywriting, SEO, branding, lead generation), bots and automation (Telegram, n8n), AI/LLM services (chatbots, agents, Claude training), video and translation; the method works for any Fiverr category.
 
 ## Requirements
 
@@ -37,8 +38,10 @@ Start a new Claude session. The skill triggers on its own for Fiverr research re
 - «Найди на Fiverr лучшего исполнителя для 10 креативов для Meta Ads, учитывай новичков без отзывов.»
 - «Проанализируй рынок фрилансеров на Fiverr по настройке TikTok Ads: цены и конкуренция.»
 - «Скільки коштує логотип на Fiverr і хто дешевий, але надійний?»
+- «Проверь спрос на платёжные Telegram-боты на Fiverr подробнее.»
+- "Which Fiverr niche gives a new seller the best chance of a first order?"
 
-Reports are Markdown files written to your working folder, in the language you write in.
+Answers come in chat first, in the language you write in; on request they are saved as Markdown reports in your working folder.
 
 ## How it works
 
@@ -48,11 +51,12 @@ references/data-sources.md    Fiverr MCP + page fields, traps, tool limits
 references/market-analysis.md buyer and seller market analysis
 references/best-freelancer.md shortlist → profiles → portfolios → one pick
 references/portfolio-review.md red and green flags in portfolios
-references/marketing-niche-map.md   ready query maps for marketing/business services
-references/report-templates.md      Markdown report templates
+references/niche-map.md       query maps and segment regexes (marketing, bots, AI/LLM, video, more)
+references/demand-check.md    demand and niche choice: segments, visibility, leader review checks
+references/report-templates.md Markdown report templates
 scripts/collect_search.js     sweeps search pages (relevance + Newest arrivals)
 scripts/read_gigs.js          reads gig pages: packages, units, orders, portfolio count
-scripts/summarize.js          statistics and price-per-unit ranking as compact text
+scripts/summarize.js          statistics, segments, visibility, leaders, price-per-unit ranking
 evals/                        test cases (claude plugin eval format)
 ```
 

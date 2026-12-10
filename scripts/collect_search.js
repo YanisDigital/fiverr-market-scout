@@ -15,7 +15,13 @@
 // Two samples are collected and kept apart in each row:
 //   r  (relevance) = Fiverr's default order, what a buyer sees first; r = best rank
 //   nw (newest)    = "Newest arrivals" (sort=newest only works together with filter=new);
-//                    this is where sellers with 0 reviews actually show up.
+//                    this is where sellers with 0 reviews actually show up. It is matched
+//                    loosely: most newest rows are from neighbouring services and the same
+//                    gigs repeat across queries, so always filter it by title before use.
+//   rq             = best rank per query ({query: rank}); nq = queries whose newest pages had it.
+//
+// Speed: about 5-6 s per page in practice (fetch + delay), so 60 pages take ~6 minutes.
+// Do the MCP review checks while it runs.
 //
 // Only public seller/gig fields from the search JSON are stored. Nothing about the
 // logged-in viewer is read.
@@ -95,9 +101,16 @@
               ss: g.seller_rating ? g.seller_rating.score : null,
               gr: g.buying_review_rating_count,                       // this gig's review count (what the card shows)
               d: g.packages && g.packages.recommended ? g.packages.recommended.duration : null,
-              cat: g.category_id, sc: g.sub_category_id, r: null, nw: false, q: [],
+              cat: g.category_id, sc: g.sub_category_id, r: null, nw: false, q: [], rq: {}, nq: [],
             };
-            if (j.sort === 'r') row.r = row.r == null ? rank : Math.min(row.r, rank); else row.nw = true;
+            row.rq = row.rq || {}; row.nq = row.nq || [];
+            if (j.sort === 'r') {
+              row.r = row.r == null ? rank : Math.min(row.r, rank);
+              row.rq[j.q] = Math.min(row.rq[j.q] || 1e9, rank);   // best rank within this query
+            } else {
+              row.nw = true;
+              if (!row.nq.includes(j.q)) row.nq.push(j.q);        // queries whose newest pages showed it
+            }
             if (!row.q.includes(j.q)) row.q.push(j.q);
             gigs[id] = row;
           });

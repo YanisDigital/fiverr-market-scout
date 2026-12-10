@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: demand-check-payment-bots-russian
+expected_outcome: |
+  A seller-side demand check for Telegram payment/subscription bots on Fiverr, answered
+  in Russian in chat, with no report file written. It segments Telegram bot gigs by
+  title into sub-niches and shows where gig reviews went, then checks the dated recent
+  reviews of several leaders (reviews in the last 30 and 90 days, unique buyers) and
+  flags renamed gigs or one-client review counts instead of counting them as demand.
+  It reports how many sellers with few or no reviews appear on the first results page,
+  filters Newest arrivals by title, gives a verdict on whether to build the gig with a
+  concrete angle and prices, and states that reviews are only a floor on orders.

@@ -26,6 +26,7 @@ Needed for anything the connector does not show: new sellers with 0 reviews, sea
   `https://www.fiverr.com/search/gigs?query=<q>&source=pagination&search_in=everywhere&page=<n>`
 - URL, Newest arrivals: add `&source=sorting_by&sort=newest&filter=new`. **`sort=newest` alone is silently ignored**; it needs `filter=new`.
 - 48 gigs per page. Newest arrivals results are unstable: reloading the same page can return a different set.
+- **Newest arrivals is loosely matched.** It returns recently published gigs from the query's wider neighbourhood, and the same gigs come back for different queries (December 2026: 437 unique gigs for 12 related queries, 0–13% of each query's rows containing the query words). Filter by title before using any newest statistic.
 - The HTML embeds the results as JSON after `"listings":[{"gigs":`. Fields used by the scripts:
 
 | Field | Meaning |
@@ -37,7 +38,7 @@ Needed for anything the connector does not show: new sellers with 0 reviews, sea
 | `seller_level` | `''` (new), `level_one_seller`, `level_two_seller`, `top_rated_seller` |
 | `is_pro`, `seller_country`, `packages.recommended.duration` (delivery days) | |
 | `category_id`, `sub_category_id`, `nested_sub_category_id` | Useful to spot off-topic results |
-| `appData.pagination.total` | Fiverr's result count for the query. It is a loose match (tens of thousands for a narrow phrase), so use it to compare queries, not as the size of a niche |
+| `appData.pagination.total` | Fiverr's result count for the query. It is a loose match (tens of thousands for a narrow phrase), so it is not the size of a niche and barely compares queries (about 30,000 for any Telegram query). Do not put it in reports |
 
 ### Gig pages
 
@@ -69,10 +70,21 @@ On the site, a review shows a price range, but the lowest range is labelled "$50
 - **45-second limit per call.** Long loops must run in a non-awaited async function; the scripts write progress to `window.__fms` and data to `sessionStorage`. Poll with a 10-second `wait` and then `window.__fms`.
 - **Output limits.** Results longer than ~1000 characters are cut, and output that looks like a query string or cookie (`name=value`, URLs with parameters) is blocked. Return compact lines, strip query strings, avoid `=`, and page through with `offset`.
 - **Scope.** Each paste runs inside its own function, so pasting the same script twice is safe. Pasting also installs one-line helpers (`fms.collect`, `fms.read`, `fms.summarize`) that last until the tab navigates; `sessionStorage` data lasts for the tab.
+- **Speed.** Expect about 5–6 s per search page in practice, so 60 pages take ~6 minutes. Tell the user, and run the MCP review checks while the collection runs.
 - **Pace.** The scripts fetch one page at a time with a 400 ms pause and stop at `maxPages` / `limit`. A full market run is about 40–120 search pages and 50–150 gig pages. Do not raise the caps to "get everything".
 - **Blocks.** If a response has no listings and looks like a CAPTCHA or access block, the scripts stop with status `BLOCKED`. Tell the user and stop. Never try to solve or route around a CAPTCHA or block.
 
-## 4. Viewing portfolios (visual check)
+## 4. Browser and tab housekeeping
+
+- **Which browser.** Use Claude in Chrome if it is connected, otherwise the Claude desktop app's built-in browser. If neither can run JavaScript on fiverr.com, run on MCP only and say that newcomers are almost invisible. If the user says they have just started Chrome, retry the Chrome tools once before falling back.
+- **The tab changes between turns.** Get the tab list at the start of each turn. A new tab has no `window.fms` and no `sessionStorage` data: paste the scripts again, and re-run the collection if the data is gone.
+- After a navigation in the same tab, `sessionStorage` survives but the `fms.*` helpers do not: paste `summarize.js` again.
+
+## 5. Review payloads (MCP)
+
+`list_seller_reviews` returns long texts and image URLs; 50 reviews can be 15–20k characters. Start with `limit: 10` to see whether a seller is active at all, and go to 30–50 only for active leaders (see `demand-check.md`). `get_seller_reviews_summary` is cheap but has no dates.
+
+## 6. Viewing portfolios (visual check)
 
 - Gig page gallery: click the **thumbnails** under the main image one by one and `zoom` on the main image. The arrow buttons and clicking the main image open a full-screen lightbox; press Escape to close it.
 - Thumbnails sit just under the main image; their vertical position shifts when the title wraps to two lines, so take a screenshot first.
